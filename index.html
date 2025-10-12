@@ -12,7 +12,7 @@
         } 
         body { 
             font-family: 'Arial', sans-serif; 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            background: #d3d3d3;
             display: flex; 
             justify-content: center; 
             align-items: center; 
@@ -153,15 +153,19 @@
             50% { opacity: 0.5; } 
         }
         
-        /* Controles móviles */
+        /* Controles móviles - Reposicionados debajo del canvas */
         #mobileControls {
             position: absolute;
-            bottom: 20px;
+            bottom: -120px;
             left: 50%;
             transform: translateX(-50%);
             display: none;
-            gap: 40px;
+            gap: 20%;
             z-index: 1000;
+            width: 100%;
+            max-width: 600px;
+            justify-content: center;
+            padding: 0 20px;
         }
         
         #mobileControls.active {
@@ -169,8 +173,12 @@
         }
         
         .control-btn {
-            width: 80px;
-            height: 80px;
+            width: 20vw;
+            height: 20vw;
+            min-width: 80px;
+            min-height: 80px;
+            max-width: 120px;
+            max-height: 120px;
             background: linear-gradient(135deg, rgba(102,126,234,0.8) 0%, rgba(118,75,162,0.8) 100%);
             border: 3px solid rgba(255,255,255,0.5);
             border-radius: 50%;
@@ -184,6 +192,7 @@
             justify-content: center;
             box-shadow: 0 4px 15px rgba(0,0,0,0.4);
             transition: all 0.1s;
+            touch-action: manipulation;
         }
         
         .control-btn:active {
@@ -203,12 +212,23 @@
                 padding: 12px 30px;
                 font-size: 18px;
             }
+            #mobileControls {
+                bottom: -100px;
+                gap: 15%;
+            }
+        }
+
+        @media (min-width: 601px) {
+            .control-btn {
+                width: 100px;
+                height: 100px;
+            }
         }
     </style> 
 </head> 
 <body> 
     <div id="gameContainer"> 
-        <canvas id="gameCanvas" width="400" height="600"></canvas> 
+        <canvas id="gameCanvas" width="600" height="800"></canvas> 
         
         <!-- Controles móviles -->
         <div id="mobileControls">
@@ -515,7 +535,7 @@
             ctx.fillRect(0, 0, canvas.width, canvas.height); 
  
             ctx.fillStyle = '#2a2a2a'; 
-            ctx.fillRect(50, 0, 300, canvas.height); 
+            ctx.fillRect(50, 0, 500, canvas.height); 
  
             ctx.strokeStyle = '#ffd700'; 
             ctx.lineWidth = 3; 
@@ -557,456 +577,4 @@
                 ctx.stroke(); 
             } 
              
-            ctx.fillStyle = player.color; 
-            ctx.fillRect(player.x + 5, player.y + 15, player.width - 10, player.height - 15); 
-             
-            ctx.fillStyle = player.color; 
-            ctx.fillRect(player.x + 8, player.y + 5, player.width - 16, 25); 
-             
-            const gradient = ctx.createLinearGradient(0, player.y + 5, 0, player.y + 20); 
-            gradient.addColorStop(0, 'rgba(135, 206, 235, 0.6)'); 
-            gradient.addColorStop(1, 'rgba(135, 206, 235, 0.3)'); 
-            ctx.fillStyle = gradient; 
-            ctx.fillRect(player.x + 10, player.y + 8, player.width - 20, 15); 
-             
-            ctx.fillStyle = '#ffff99'; 
-            ctx.fillRect(player.x + 6, player.y + 15, 6, 4); 
-            ctx.fillRect(player.x + player.width - 12, player.y + 15, 6, 4); 
-             
-            ctx.fillStyle = '#1a1a1a'; 
-            ctx.fillRect(player.x + 2, player.y + 12, 8, 14); 
-            ctx.fillRect(player.x + player.width - 10, player.y + 12, 8, 14); 
-             
-            ctx.fillRect(player.x + 2, player.y + player.height - 16, 8, 14); 
-            ctx.fillRect(player.x + player.width - 10, player.y + player.height - 16, 8, 14); 
-             
-            ctx.fillStyle = '#666'; 
-            ctx.fillRect(player.x + 4, player.y + 16, 4, 6); 
-            ctx.fillRect(player.x + player.width - 8, player.y + 16, 4, 6); 
-            ctx.fillRect(player.x + 4, player.y + player.height - 12, 4, 6); 
-            ctx.fillRect(player.x + player.width - 8, player.y + player.height - 12, 4, 6); 
-             
-            ctx.fillStyle = '#333'; 
-            ctx.fillRect(player.x + 8, player.y + player.height - 4, player.width - 16, 4); 
-             
-            ctx.fillStyle = '#ff0000'; 
-            ctx.fillRect(player.x + 8, player.y + player.height - 6, 5, 3); 
-            ctx.fillRect(player.x + player.width - 13, player.y + player.height - 6, 5, 3); 
-             
-            ctx.restore(); 
-        } 
- 
-        function drawEnemy(enemy) { 
-            ctx.fillStyle = enemy.color; 
-            ctx.fillRect(enemy.x + 5, enemy.y, enemy.width - 10, enemy.height - 15); 
-             
-            ctx.fillStyle = '#c41e3a'; 
-            ctx.fillRect(enemy.x + 8, enemy.y + enemy.height - 30, enemy.width - 16, 25); 
-             
-            const gradient = ctx.createLinearGradient(0, enemy.y + enemy.height - 30, 0, enemy.y + enemy.height - 15); 
-            gradient.addColorStop(0, 'rgba(100, 100, 100, 0.5)'); 
-            gradient.addColorStop(1, 'rgba(100, 100, 100, 0.2)'); 
-            ctx.fillStyle = gradient; 
-            ctx.fillRect(enemy.x + 10, enemy.y + enemy.height - 28, enemy.width - 20, 15); 
-             
-            ctx.fillStyle = '#1a1a1a'; 
-            ctx.fillRect(enemy.x + 2, enemy.y + 2, 8, 14); 
-            ctx.fillRect(enemy.x + enemy.width - 10, enemy.y + 2, 8, 14); 
-            ctx.fillRect(enemy.x + 2, enemy.y + enemy.height - 16, 8, 14); 
-            ctx.fillRect(enemy.x + enemy.width - 10, enemy.y + enemy.height - 16, 8, 14); 
-             
-            ctx.fillStyle = '#666'; 
-            ctx.fillRect(enemy.x + 4, enemy.y + 6, 4, 6); 
-            ctx.fillRect(enemy.x + enemy.width - 8, enemy.y + 6, 4, 6); 
-            ctx.fillRect(enemy.x + 4, enemy.y + enemy.height - 12, 4, 6); 
-            ctx.fillRect(enemy.x + enemy.width - 8, enemy.y + enemy.height - 12, 4, 6); 
-             
-            ctx.fillStyle = '#333'; 
-            ctx.fillRect(enemy.x + 8, enemy.y, enemy.width - 16, 4); 
-             
-            ctx.fillStyle = '#ffff99'; 
-            ctx.fillRect(enemy.x + 8, enemy.y + 2, 5, 3); 
-            ctx.fillRect(enemy.x + enemy.width - 13, enemy.y + 2, 5, 3); 
-        } 
- 
-        function drawCoin(coin) { 
-            ctx.fillStyle = '#ffd700'; 
-            ctx.beginPath(); 
-            ctx.arc(coin.x, coin.y, coin.radius, 0, Math.PI * 2); 
-            ctx.fill(); 
-            ctx.strokeStyle = '#ffed4e'; 
-            ctx.lineWidth = 2; 
-            ctx.stroke(); 
-            ctx.fillStyle = '#ffed4e'; 
-            ctx.font = 'bold 12px Arial'; 
-            ctx.textAlign = 'center'; 
-            ctx.textBaseline = 'middle'; 
-            ctx.fillText('$', coin.x, coin.y); 
-        } 
- 
-        function drawPowerup(powerup) { 
-            ctx.fillStyle = powerup.color; 
-            ctx.fillRect(powerup.x - powerup.size/2, powerup.y - powerup.size/2, powerup.size, powerup.size); 
-            ctx.strokeStyle = 'white'; 
-            ctx.lineWidth = 2; 
-            ctx.strokeRect(powerup.x - powerup.size/2, powerup.y - powerup.size/2, powerup.size, powerup.size); 
-            ctx.fillStyle = 'white'; 
-            ctx.font = 'bold 14px Arial'; 
-            ctx.textAlign = 'center'; 
-            ctx.textBaseline = 'middle'; 
-            const symbol = powerup.type === 'turbo' ? '⚡' : powerup.type === 'slow' ? '❄' : '🛡'; 
-            ctx.fillText(symbol, powerup.x, powerup.y); 
-        } 
- 
-        function updatePlayer() { 
-            if ((keys['ArrowLeft'] || keys['a'] || keys['A']) && player.x > 60) { 
-                player.x -= player.speed; 
-            } 
-            if ((keys['ArrowRight'] || keys['d'] || keys['D']) && player.x < canvas.width - 60 - player.width) { 
-                player.x += player.speed; 
-            } 
-        } 
- 
-        function updateEnemies() { 
-            const currentSpeed = baseSpeed * speedMultiplier; 
-            for (let i = enemies.length - 1; i >= 0; i--) { 
-                enemies[i].y += currentSpeed; 
-                if (enemies[i].y > canvas.height) { 
-                    enemies.splice(i, 1); 
-                    score += 10; 
-                } 
-            } 
-        } 
- 
-        function updateCoins() { 
-            const currentSpeed = baseSpeed * speedMultiplier; 
-            for (let i = coins.length - 1; i >= 0; i--) { 
-                coins[i].y += currentSpeed; 
-                if (coins[i].y > canvas.height) { 
-                    coins.splice(i, 1); 
-                } 
-            } 
-        } 
- 
-        function updatePowerups() { 
-            const currentSpeed = baseSpeed * speedMultiplier; 
-            for (let i = powerups.length - 1; i >= 0; i--) { 
-                powerups[i].y += currentSpeed; 
-                if (powerups[i].y > canvas.height) { 
-                    powerups.splice(i, 1); 
-                } 
-            } 
-        } 
- 
-        function checkCollisions() { 
-            for (let i = enemies.length - 1; i >= 0; i--) { 
-                if (checkCollision(player, enemies[i])) { 
-                    if (gameState.hasShield) { 
-                        gameState.hasShield = false; 
-                        playSound('shield'); 
-                        createParticles(player.x + player.width/2, player.y + player.height/2, '#4ade80', 20); 
-                        enemies.splice(i, 1); 
-                    } else { 
-                        gameState.lives--; 
-                        playSound('crash'); 
-                        shakeAmount = 10; 
-                        createParticles(player.x + player.width/2, player.y + player.height/2, '#ef4444', 30); 
-                        enemies.splice(i, 1); 
-                        if (gameState.lives <= 0) { 
-                            endGame(); 
-                        } 
-                    } 
-                } 
-            } 
- 
-            for (let i = coins.length - 1; i >= 0; i--) { 
-                const coin = coins[i]; 
-                const dist = Math.hypot(player.x + player.width/2 - coin.x, player.y + player.height/2 - coin.y); 
-                if (dist < player.width/2 + coin.radius) { 
-                    gameState.currentCoins++; 
-                    playSound('coin'); 
-                    createParticles(coin.x, coin.y, '#ffd700', 15); 
-                    coins.splice(i, 1); 
-                } 
-            } 
- 
-            for (let i = powerups.length - 1; i >= 0; i--) { 
-                const powerup = powerups[i]; 
-                if (checkCollision(player, { 
-                    x: powerup.x - powerup.size/2, 
-                    y: powerup.y - powerup.size/2, 
-                    width: powerup.size, 
-                    height: powerup.size 
-                })) { 
-                    playSound('powerup'); 
-                    createParticles(powerup.x, powerup.y, powerup.color, 20); 
-                    if (powerup.type === 'turbo') { 
-                        speedMultiplier = 1.5; 
-                        setTimeout(() => speedMultiplier = 1, 5000); 
-                    } else if (powerup.type === 'slow') { 
-                        speedMultiplier = 0.5; 
-                        setTimeout(() => speedMultiplier = 1, 5000); 
-                    } else if (powerup.type === 'shield') { 
-                        gameState.hasShield = true; 
-                    } 
-                    powerups.splice(i, 1); 
-                } 
-            } 
-        } 
- 
-        function drawHUD() { 
-            ctx.fillStyle = 'white'; 
-            ctx.font = 'bold 20px Arial'; 
-            ctx.textAlign = 'left'; 
-            ctx.fillText(`Distancia: ${Math.floor(gameState.distance)}m`, 10, 30); 
-            ctx.fillText(`🪙 ${gameState.currentCoins}`, 10, 60); 
-             
-            ctx.textAlign = 'right'; 
-            for (let i = 0; i < gameState.lives; i++) { 
-                ctx.fillText('❤️', canvas.width - 10 - (i * 30), 30); 
-            } 
-             
-            if (speedMultiplier !== 1) { 
-                ctx.textAlign = 'center'; 
-                const text = speedMultiplier > 1 ? '⚡ TURBO' : '❄ LENTO'; 
-                const color = speedMultiplier > 1 ? '#fbbf24' : '#60a5fa'; 
-                ctx.fillStyle = color; 
-                ctx.font = 'bold 24px Arial'; 
-                ctx.fillText(text, canvas.width / 2, 30); 
-            } 
-        } 
- 
-        function updateParticles() { 
-            for (let i = particles.length - 1; i >= 0; i--) { 
-                particles[i].update(); 
-                if (particles[i].life <= 0) { 
-                    particles.splice(i, 1); 
-                } 
-            } 
-        } 
- 
-        function drawParticles() { 
-            particles.forEach(p => p.draw()); 
-        } 
- 
-        function gameLoop() { 
-            if (!gameState.gameRunning) return; 
- 
-            drawRoad(); 
-            updateRoad(); 
- 
-            updatePlayer(); 
-            updateEnemies(); 
-            updateCoins(); 
-            updatePowerups(); 
-            checkCollisions(); 
-            updateParticles(); 
- 
-            enemies.forEach(drawEnemy); 
-            coins.forEach(drawCoin); 
-            powerups.forEach(drawPowerup); 
-            drawPlayer(); 
-            drawParticles(); 
-            drawHUD(); 
- 
-            frameCount++; 
-            gameState.distance += 0.1; 
- 
-            if (frameCount % 120 === 0) spawnEnemy(); 
-            if (frameCount % 60 === 0) spawnCoin(); 
-            if (frameCount % 300 === 0) spawnPowerup(); 
- 
-            if (frameCount % 500 === 0 && baseSpeed < 8) { 
-                baseSpeed += 0.3; 
-            } 
- 
-            requestAnimationFrame(gameLoop); 
-        } 
- 
-        function startGame() { 
-            document.getElementById('menu').classList.add('hidden'); 
-            if (isMobile) {
-                mobileControls.classList.add('active');
-            }
-            gameState.gameRunning = true; 
-            gameState.currentCoins = 0; 
-            gameState.distance = 0; 
-            gameState.lives = gameState.maxLives; 
-            gameState.hasShield = false; 
-            player.x = canvas.width / 2 - 20; 
-            enemies = []; 
-            coins = []; 
-            powerups = []; 
-            particles = []; 
-            score = 0; 
-            speedMultiplier = 1; 
-            baseSpeed = 3; 
-            frameCount = 0; 
-            gameLoop(); 
-        } 
- 
-        function endGame() { 
-            gameState.gameRunning = false; 
-            if (isMobile) {
-                mobileControls.classList.remove('active');
-            }
-            gameState.coins += gameState.currentCoins; 
-            saveProgress(); 
- 
-            const distance = Math.floor(gameState.distance); 
-            let isNewRecord = false; 
- 
-            if (gameState.records.length < 5 || distance > gameState.records[gameState.records.length - 1].distance) { 
-                isNewRecord = true; 
-                gameState.records.push({ 
-                    distance: distance, 
-                    date: new Date().toLocaleDateString() 
-                }); 
-                gameState.records.sort((a, b) => b.distance - a.distance); 
-                gameState.records = gameState.records.slice(0, 5); 
-                saveProgress(); 
-            } 
- 
-            document.getElementById('finalDistance').textContent = distance; 
-            document.getElementById('coinsCollected').textContent = gameState.currentCoins; 
-            document.getElementById('totalCoins').textContent = gameState.coins; 
- 
-            if (isNewRecord) { 
-                document.getElementById('newRecordMsg').classList.remove('hidden'); 
-            } else { 
-                document.getElementById('newRecordMsg').classList.add('hidden'); 
-            } 
- 
-            document.getElementById('gameOver').classList.remove('hidden'); 
-        } 
- 
-        function restartGame() { 
-            document.getElementById('gameOver').classList.add('hidden'); 
-            startGame(); 
-        } 
- 
-        function backToMenu() { 
-            document.getElementById('gameOver').classList.add('hidden'); 
-            document.getElementById('menu').classList.remove('hidden'); 
-            updateCoinDisplays(); 
-        } 
- 
-        function openShop() { 
-            document.getElementById('menu').classList.add('hidden'); 
-            document.getElementById('shop').classList.remove('hidden'); 
-            updateCoinDisplays(); 
-            renderShop(); 
-        } 
- 
-        function closeShop() { 
-            document.getElementById('shop').classList.add('hidden'); 
-            document.getElementById('menu').classList.remove('hidden'); 
-        } 
- 
-        function renderShop() { 
-            const grid = document.getElementById('colorGrid'); 
-            grid.innerHTML = ''; 
- 
-            colors.forEach((colorItem, index) => { 
-                const div = document.createElement('div'); 
-                div.className = 'color-item'; 
-                const isOwned = gameState.ownedColors.includes(colorItem.color); 
-                const isSelected = gameState.selectedColor === colorItem.color; 
- 
-                if (isOwned) div.classList.add('owned'); 
-                if (isSelected) div.classList.add('selected'); 
- 
-                div.innerHTML = ` 
-                    <h3>${colorItem.name}</h3> 
-                    <div class="color-preview" style="background: ${colorItem.color}"></div> 
-                    <p>${colorItem.price > 0 ? colorItem.price + ' 🪙' : 'Gratis'}</p> 
-                `; 
- 
-                if (!isOwned) { 
-                    const btn = document.createElement('button'); 
-                    btn.textContent = 'Comprar'; 
-                    btn.onclick = () => buyColor(colorItem); 
-                    div.appendChild(btn); 
-                } else if (!isSelected) { 
-                    const btn = document.createElement('button'); 
-                    btn.textContent = 'Seleccionar'; 
-                    btn.onclick = () => selectColor(colorItem.color); 
-                    div.appendChild(btn); 
-                } else { 
-                    const p = document.createElement('p'); 
-                    p.textContent = '✓ Seleccionado'; 
-                    p.style.color = '#4ade80'; 
-                    p.style.fontWeight = 'bold'; 
-                    div.appendChild(p); 
-                } 
- 
-                grid.appendChild(div); 
-            }); 
-        } 
- 
-        function buyColor(colorItem) { 
-            if (gameState.coins >= colorItem.price) { 
-                gameState.coins -= colorItem.price; 
-                gameState.ownedColors.push(colorItem.color); 
-                saveProgress(); 
-                updateCoinDisplays(); 
-                renderShop(); 
-            } else { 
-                alert('No tienes suficientes monedas'); 
-            } 
-        } 
- 
-        function selectColor(color) { 
-            gameState.selectedColor = color; 
-            player.color = color; 
-            saveProgress(); 
-            renderShop(); 
-        } 
- 
-        function openRecords() { 
-            document.getElementById('menu').classList.add('hidden'); 
-            document.getElementById('records').classList.remove('hidden'); 
-            renderRecords(); 
-        } 
- 
-        function closeRecords() { 
-            document.getElementById('records').classList.add('hidden'); 
-            document.getElementById('menu').classList.remove('hidden'); 
-        } 
- 
-        function renderRecords() { 
-            const list = document.getElementById('recordsList'); 
-            list.innerHTML = ''; 
- 
-            if (gameState.records.length === 0) { 
-                list.innerHTML = '<p style="text-align: center; color: #aaa;">No hay récords aún</p>'; 
-                return; 
-            } 
- 
-            gameState.records.forEach((record, index) => { 
-                const div = document.createElement('div'); 
-                div.className = 'record-item'; 
-                if (index === 0) div.classList.add('highlight'); 
- 
-                const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}.`; 
- 
-                div.innerHTML = ` 
-                    <span>${medal} ${record.distance}m</span> 
-                    <span>${record.date}</span> 
-                `; 
-                list.appendChild(div); 
-            }); 
-        } 
- 
-        document.addEventListener('keydown', (e) => { 
-            keys[e.key] = true; 
-        }); 
- 
-        document.addEventListener('keyup', (e) => { 
-            keys[e.key] = false; 
-        }); 
- 
-        loadProgress(); 
-    </script> 
-</body> 
-</html>
+        
